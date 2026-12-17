@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>All work · Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand">Workspace</div>
-    <nav>
+    <nav aria-label="Main">
       <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
+      <a class="nav-link is-active" href="#" aria-current="page">All work</a>
       <a class="nav-link" href="#">Shoots</a>
       <a class="nav-link" href="#">Post</a>
       <a class="nav-link" href="#">Deliveries</a>
@@ -30,27 +31,34 @@
 
   <main class="main">
     <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+      <div class="page-title">
+        <p class="eyebrow">Production</p>
+        <h1>All work</h1>
+        <p class="subtitle" id="subtitle"></p>
+      </div>
+      <div class="head-tools">
+        <div class="seg" role="group" aria-label="Data size">
+          <button type="button" data-state="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-state="empty" aria-pressed="false">Empty</button>
+          <button type="button" data-state="heavy" aria-pressed="false">5× data</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch theme">Dark</button>
+      </div>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <section class="summary" id="summary" aria-label="What needs attention"></section>
+
+    <section class="filters" aria-label="Filters">
+      <input type="search" id="f-search" placeholder="Search title or ID" aria-label="Search title or ID">
+      <select id="f-client" aria-label="Client"></select>
+      <select id="f-owner" aria-label="Owner"></select>
+      <select id="f-type" aria-label="Type"></select>
+      <select id="f-status" aria-label="Status"></select>
+      <button type="button" id="f-clear" class="link-btn" hidden>Clear filters</button>
+    </section>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div id="groups"></div>
   </main>
 
   <script type="module" src="app.js"></script>
